@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جلسة طب الأسنان الدفاعي</title>
+<title>محتوى تعليمي تفاعلي للتوعية بطب الأسنان الدفاعي والمسؤولية المهنية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -75,15 +75,15 @@ a.primary{display:block;text-decoration:none;border-radius:10px;padding:10px 14p
 <body>
 <header>
   <div class="hrow">
-    <h1>جلسة توعية: طب الأسنان الدفاعي</h1>
+    <h1>محتوى تعليمي تفاعلي للتوعية بطب الأسنان الدفاعي والمسؤولية المهنية</h1>
     <span class="timer" id="timer">00:00</span>
   </div>
   <div class="steps" id="steps"></div>
 </header>
 <main id="scroller">
   <section class="intro" id="intro">
-    <h2>جلسة توعية قصيرة</h2>
-    <p>شكراً لمشاركتك. الجلسة ست وحدات، تقريباً 18 دقيقة. حاول تكملها في جلسة واحدة.</p>
+    <h2>محتوى تعليمي تفاعلي للتوعية بطب الأسنان الدفاعي والمسؤولية المهنية</h2>
+    <p>شكراً لمشاركتك. تتكوّن الجلسة من ست وحدات، وتستغرق نحو 18 دقيقة، ويُفضَّل إكمالها في جلسة واحدة.</p>
     <ol>
       <li>المفهوم والأنواع والأسباب</li>
       <li>المسؤولية المهنية والقانونية</li>
@@ -92,9 +92,9 @@ a.primary{display:block;text-decoration:none;border-radius:10px;padding:10px 14p
       <li>اتخاذ القرار المبني على الأدلة</li>
       <li>سيناريوهات سريرية</li>
     </ol>
-    <p>بعد كل وحدة سؤال فهم قصير، وما فيه إجابات تُحسب عليك.</p>
+    <p>يلي كل وحدة سؤال قصير، ولا توجد إجابات تُحتسب عليك.</p>
     <div id="codeBox">
-      <label for="code">رمز المشارك (نفس الرمز اللي كتبته في الاستبيان الأول)</label>
+      <label for="code">رمز المشارك (الرمز نفسه الذي كتبته في الاستبيان الأول)</label>
       <input id="code" autocomplete="off" inputmode="text" maxlength="20">
     </div>
     <p class="err hidden" id="err"></p>
@@ -199,7 +199,7 @@ async function runUnit(i){
   add("unit", u.title);
   for(const m of u.msgs){ await wait(350); add("bot", m); }
   await wait(350);
-  add("bot q", "**سؤال فهم:** " + u.q);
+  add("bot q", "**سؤال:** " + u.q);
   mode = "answer";
   pendingAnswer = async (ans)=>{
     S.comp.push({unit:i+1, answer:ans});
@@ -218,13 +218,13 @@ async function runCases(){
   add("unit", "الوحدة ٦: سيناريوهات سريرية");
   const list = CONFIG.CASES_N >= 6 ? C.cases : C.cases.slice(0,3);
   S.casesN = list.length;
-  add("bot", "بنمر على " + list.length + " سيناريوهات. اختر الخيار الأنسب في كل واحد.");
+  add("bot", "سنعرض عليك " + list.length + " سيناريوهات سريرية. اختر الإجابة الأنسب في كل منها.");
   for(const c of list){ await runCase(c); }
   S.unitsDone = 6; setSteps(6);
   await wait(300); add("bot", C.summary);
   await wait(300);
   if(CONFIG.AI_URL){
-    add("bot", "الحين تقدر تسأل أي سؤال عن الموضوع، أو تنهي الجلسة.");
+    add("bot", "يمكنك الآن طرح أي سؤال عن الموضوع، أو إنهاء الجلسة.");
     mode = "qa"; askInput("اكتب سؤالك");
   }
   const w = button("إنهاء الجلسة", ()=>{ endSession(); });
@@ -244,7 +244,7 @@ function runCase(c){
         const right = idx===c.ans; if(right) S.score++;
         S.answers.push(c.id+":"+LETTERS[idx]+(right?"✓":"✗"));
         await wait(300);
-        add("bot "+(right?"ok":"bad"), (right?"**إجابة صحيحة.** ":"**الأنسب هو "+LETTERS[c.ans]+".** ")+c.exp);
+        add("bot "+(right?"ok":"bad"), (right?"**إجابة صحيحة.** ":"**الإجابة الأنسب هي "+LETTERS[c.ans]+".** ")+c.exp);
         resolve();
       };
       wrap.appendChild(b);
@@ -259,7 +259,7 @@ async function qaAsk(q){
   qaHistory.push({role:"user", content:q});
   const t = await ai({type:"qa", history:qaHistory.slice(-10)});
   if(t){ b.innerHTML = fmt(t); qaHistory.push({role:"assistant", content:t}); }
-  else { b.innerHTML = fmt("ما قدرت أجيب الحين. حاول مرة ثانية، أو أنهِ الجلسة."); qaHistory.pop(); }
+  else { b.innerHTML = fmt("تعذّرت الإجابة الآن. حاول مرة أخرى، أو أنهِ الجلسة."); qaHistory.pop(); }
   scrollDown();
   // أبقِ زر الإنهاء تحت آخر رسالة
   const w = document.getElementById("endWrap"); if(w){ chat.appendChild(w); scrollDown(); }
@@ -269,12 +269,12 @@ function endSession(){
   S.ended = true; mode="idle"; hideInput(); clearInterval(timerId); setSteps(7);
   log("completed");
   add("unit", "انتهت الجلسة");
-  let html = "<b>شكراً لك، انتهت الجلسة.</b><br>الخطوة الأخيرة: عبّ الاستبيان الثاني. رمزك هو <b dir='ltr'>" + esc(S.code) + "</b>.";
+  let html = "<b>شكراً لك، انتهت الجلسة.</b><br>الخطوة الأخيرة: تعبئة الاستبيان الثاني. رمزك هو <b dir='ltr'>" + esc(S.code) + "</b>.";
   add("bot", "", html);
   if(CONFIG.POST_SURVEY_URL){
     const url = CONFIG.POST_SURVEY_URL.replace("{code}", encodeURIComponent(S.code));
     const wrap=document.createElement("div"); wrap.className="opts";
-    const a=document.createElement("a"); a.className="primary"; a.href=url; a.textContent="افتح الاستبيان الثاني"; a.rel="noopener";
+    const a=document.createElement("a"); a.className="primary"; a.href=url; a.textContent="الانتقال إلى الاستبيان الثاني"; a.rel="noopener";
     wrap.appendChild(a); chat.appendChild(wrap); scrollDown();
   }
 }
@@ -298,7 +298,7 @@ if(urlCode){ codeIn.value = urlCode.slice(0,20); }
 fetch(CONFIG.CONTENT_URL,{cache:"no-store"}).then(r=>r.json()).then(j=>{
   C = j; startBtn.disabled = false; startBtn.textContent = "ابدأ الجلسة";
 }).catch(()=>{
-  errEl.textContent = "تعذّر تحميل المحتوى. حدّث الصفحة وحاول مرة ثانية."; errEl.classList.remove("hidden");
+  errEl.textContent = "تعذّر تحميل المحتوى. حدّث الصفحة وحاول مرة أخرى."; errEl.classList.remove("hidden");
 });
 startBtn.onclick = async ()=>{
   const code = codeIn.value.trim();
@@ -307,7 +307,7 @@ startBtn.onclick = async ()=>{
   document.getElementById("intro").remove();
   timerId = setInterval(tick, 1000);
   log("started");
-  add("bot", "أهلاً بك. هذه جلسة قصيرة عن **طب الأسنان الدفاعي**: متى يكون قرارك لحماية نفسك بدل مصلحة المريض، وكيف تحمي نفسك بالطريقة الصحيحة.\n\nبنمر على ست وحدات، وبعد كل وحدة سؤال قصير. ما فيه إجابات تُحسب عليك.");
+  add("bot", "أهلاً بك. هذه جلسة قصيرة عن **طب الأسنان الدفاعي**: متى يكون القرار بدافع حماية الطبيب لنفسه بدلاً من مصلحة المريض، وكيف يحمي الطبيب نفسه بالطريقة الصحيحة.\n\nتتكوّن الجلسة من ست وحدات، يلي كلاً منها سؤال قصير، ولا توجد إجابات تُحتسب عليك.");
   await wait(500);
   runUnit(0);
 };
