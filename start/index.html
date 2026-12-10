@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محتوى تعليمي تفاعلي للتوعية بطب الأسنان الدفاعي والمسؤولية المهنية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one-column chat column, sticky header with unit progress, sticky composer at bottom */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --ink:#1b2422; --muted:#5f6b68; --line:#dfe5e3;
+  --accent:#17695f; --accent-soft:#e2f0ed; --user:#17695f; --user-ink:#ffffff;
+  --ok:#2f7d3b; --ok-soft:#e6f3e7; --bad:#a3452f; --bad-soft:#f8e9e5;
+  --display:"Noto Kufi Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121816; --surface:#1b2321; --ink:#e7eeeb; --muted:#9aa8a4; --line:#2b3633;
+    --accent:#5cc2b2; --accent-soft:#1d3531; --user:#2f8f82; --user-ink:#ffffff;
+    --ok:#7ccc87; --ok-soft:#1f3322; --bad:#ef9a85; --bad-soft:#3a2420; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121816; --surface:#1b2321; --ink:#e7eeeb; --muted:#9aa8a4; --line:#2b3633;
+  --accent:#5cc2b2; --accent-soft:#1d3531; --user:#2f8f82; --user-ink:#ffffff;
+  --ok:#7ccc87; --ok-soft:#1f3322; --bad:#ef9a85; --bad-soft:#3a2420; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:16px;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:720px;margin:0 auto}
+header h1{font-family:var(--display);font-size:1rem;margin:0;text-wrap:balance}
+.steps{display:flex;gap:4px;max-width:720px;margin:8px auto 0}
+.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps span.done{background:var(--accent)}
+.steps span.now{background:var(--accent);opacity:.45}
+.timer{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+main{flex:1;overflow-y:auto;padding:16px}
+.chat{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-start-start-radius:4px}
+.me{align-self:flex-end;background:var(--user);color:var(--user-ink);border-start-end-radius:4px}
+.unit{align-self:stretch;max-width:none;text-align:center;font-family:var(--display);font-size:.85rem;color:var(--accent);background:transparent;padding:6px 0 0}
+.q{border-inline-start:4px solid var(--accent)}
+.ok{background:var(--ok-soft);border-color:transparent}
+.bad{background:var(--bad-soft);border-color:transparent}
+.note{align-self:center;font-size:.8rem;color:var(--muted);background:transparent;padding:0}
+.opts{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 14px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);text-align:start}
+button.primary{background:var(--accent);color:var(--surface);border-color:var(--accent);text-align:center;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.composer{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px}
+.crow{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;font:inherit;resize:none;min-height:44px;max-height:140px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.crow button{flex-shrink:0}
+.hidden{display:none !important}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.stats div{background:var(--accent-soft);border-radius:10px;padding:8px 10px;font-size:.85rem}
+.stats b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.intro{max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.intro h2{font-family:var(--display);font-size:1.25rem;margin:0 0 6px;text-wrap:balance}
+.intro p{margin:6px 0;color:var(--muted)}
+.intro ol{margin:8px 0;padding-inline-start:22px}
+.intro label{display:block;margin:12px 0 6px;font-size:.9rem;font-weight:500}
+.intro input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:12px;direction:ltr;text-align:center;letter-spacing:.1em}
+.err{color:var(--bad)!important}
+a.primary{display:block;text-decoration:none;border-radius:10px;padding:10px 14px;background:var(--accent);color:var(--surface);text-align:center;font-weight:600}
+@media (prefers-reduced-motion: no-preference){ .msg{animation:in .2s ease-out} @keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}} }
+</style>
+<style>
+.wrap{max-width:640px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-family:var(--display);font-size:1.2rem;margin:0 0 6px;text-wrap:balance}
+.card p{margin:6px 0;color:var(--muted)}
+.steps-list{margin:8px 0;padding-inline-start:22px}
+.steps-list li{margin:4px 0}
+.codebox{text-align:center;background:var(--accent-soft);border:2px dashed var(--accent);border-radius:14px;padding:18px 12px}
+.codebox .lbl{font-size:.9rem;color:var(--muted);margin:0}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:2.4rem;font-weight:700;letter-spacing:.12em;color:var(--accent);direction:ltr;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btns{display:flex;flex-direction:column;gap:10px}
+a.primary,button.primary{display:block;text-decoration:none;border-radius:10px;padding:12px 14px;background:var(--accent);color:var(--surface);text-align:center;font-weight:600;border:1px solid var(--accent)}
+.note{font-size:.85rem;color:var(--muted);text-align:center}
+.warn{color:var(--bad)!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow"><h1>محتوى تعليمي تفاعلي للتوعية بطب الأسنان الدفاعي والمسؤولية المهنية</h1></div>
+</header>
+<main id="scroller">
+<div class="wrap">
+  <section class="card">
+    <h2>محتوى تعليمي تفاعلي للتوعية بطب الأسنان الدفاعي والمسؤولية المهنية</h2>
+    <p>شكراً لاهتمامك بالمشاركة. تتكوّن المشاركة من ثلاث خطوات، وتستغرق نحو 30 دقيقة:</p>
+    <ol class="steps-list">
+      <li>الاستبيان الأول (نحو 5 دقائق)</li>
+      <li>الجلسة التعليمية التفاعلية (نحو 18 دقيقة)</li>
+      <li>الاستبيان الثاني (نحو 5 دقائق)</li>
+    </ol>
+    <p>سيُنشأ لك رمز مشارك خاص يربط إجاباتك في الخطوات الثلاث دون أي معلومات تعرّف بك.</p>
+  </section>
+
+  <section class="card hidden" id="codeCard">
+    <div class="codebox">
+      <p class="lbl">رمز المشارك الخاص بك</p>
+      <div class="code" id="code">—</div>
+      <div class="row"><button id="copy">نسخ الرمز</button></div>
+    </div>
+    <p class="note">يُرجى تصوير الشاشة أو حفظ الرمز، فقد تحتاج إليه لاحقاً. سيُعبَّأ الرمز تلقائياً في الاستبيانين والجلسة.</p>
+  </section>
+
+  <div class="btns">
+    <button class="primary" id="gen">إنشاء رمز المشارك</button>
+    <a class="primary hidden" id="go" href="#">ابدأ الاستبيان الأول</a>
+    <p class="note warn hidden" id="err"></p>
+  </div>
+</div>
+</main>
+<script>
+/* ================= الإعدادات ================= */
+const CONFIG = {
+  PHASE: "study",
+  PREFIX: "S",
+  // رابط الاستبيان الأول المعبأ مسبقاً، وفيه {code} مكان رمز المشارك
+  PRE_SURVEY_URL: ""
+};
+/* ============================================ */
+const ALPHA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // بدون 0/O و1/I/L لتجنب الالتباس
+function newCode(){
+  const a = new Uint32Array(5); crypto.getRandomValues(a);
+  return CONFIG.PREFIX + "-" + Array.from(a, n => ALPHA[n % ALPHA.length]).join("");
+}
+function save(code){
+  try{ localStorage.setItem("ddas_code", JSON.stringify({code, phase:CONFIG.PHASE, t:Date.now()})); }catch(e){}
+}
+const genBtn = document.getElementById("gen"), go = document.getElementById("go"), err = document.getElementById("err");
+genBtn.onclick = () => {
+  const code = newCode(); save(code);
+  document.getElementById("code").textContent = code;
+  document.getElementById("codeCard").classList.remove("hidden");
+  genBtn.classList.add("hidden");
+  if(CONFIG.PRE_SURVEY_URL){
+    go.href = CONFIG.PRE_SURVEY_URL.split("{code}").join(encodeURIComponent(code));
+    go.classList.remove("hidden");
+  } else {
+    err.textContent = "رابط الاستبيان الأول غير مضاف بعد."; err.classList.remove("hidden");
+  }
+};
+document.getElementById("copy").onclick = async (e) => {
+  const code = document.getElementById("code").textContent;
+  try{ await navigator.clipboard.writeText(code); e.target.textContent = "تم النسخ ✓"; }catch(_){ e.target.textContent = "انسخ الرمز يدوياً"; }
+};
+</script>
+</body>
+</html>

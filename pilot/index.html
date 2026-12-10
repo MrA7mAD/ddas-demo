@@ -295,6 +295,8 @@ input.addEventListener("input", ()=>{ input.style.height="auto"; input.style.hei
 setSteps(-1);
 const urlCode = new URLSearchParams(location.search).get("code");
 if(urlCode){ codeIn.value = urlCode.slice(0,20); }
+else { try{ const sv = JSON.parse(localStorage.getItem("ddas_code")||"null");
+  if(sv && sv.phase===CONFIG.PHASE && Date.now()-sv.t < 3*24*3600*1000){ codeIn.value = sv.code; } }catch(e){} }
 fetch(CONFIG.CONTENT_URL,{cache:"no-store"}).then(r=>r.json()).then(j=>{
   C = j; startBtn.disabled = false; startBtn.textContent = "ابدأ الجلسة";
 }).catch(()=>{
