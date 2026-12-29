@@ -200,17 +200,42 @@ async function runUnit(i){
   for(const m of u.msgs){ await wait(350); add("bot", m); }
   await wait(350);
   add("bot q", "**سؤال:** " + u.q);
+  const next = ()=>{ S.unitsDone = i+1;
+    button(i < C.units.length-1 ? "الوحدة التالية" : "ابدأ السيناريوهات", ()=> i < C.units.length-1 ? runUnit(i+1) : runCases()); };
+  if(u.opts){
+    await choose(u.opts, u.ans, "U"+(i+1), u.model);
+    S.comp.push({unit:i+1}); next(); return;
+  }
   mode = "answer";
   pendingAnswer = async (ans)=>{
     S.comp.push({unit:i+1, answer:ans});
     const b = add("bot", "…");
     const t = await ai({type:"feedback", unit:i, answer:ans});
     b.innerHTML = fmt(t || ("**الإجابة النموذجية:** " + u.model));
-    scrollDown();
-    S.unitsDone = i+1;
-    button(i < C.units.length-1 ? "الوحدة التالية" : "ابدأ السيناريوهات", ()=> i < C.units.length-1 ? runUnit(i+1) : runCases());
+    scrollDown(); next();
   };
   askInput("اكتب إجابتك هنا");
+}
+
+// سؤال اختيار من متعدد: يسجّل الإجابة ويعرض الشرح
+function choose(opts, ans, id, exp, scored){
+  return new Promise(resolve=>{
+    const wrap=document.createElement("div"); wrap.className="opts";
+    opts.forEach((o,idx)=>{
+      const b=document.createElement("button"); b.textContent=LETTERS[idx]+") "+o;
+      b.onclick=async ()=>{
+        wrap.remove(); S.msgs++;
+        add("me", LETTERS[idx]+") "+o);
+        const right = idx===ans; if(right && scored) S.score++;
+        S.answers.push(id+":"+LETTERS[idx]+(right?"✓":"✗"));
+        await wait(300);
+        add("bot "+(right?"ok":"bad"), (right?"**إجابة صحيحة.** ":"**الإجابة الأنسب هي "+LETTERS[ans]+".** ")+exp);
+        resolve();
+      };
+      wrap.appendChild(b);
+    });
+    chat.appendChild(wrap); scrollDown();
+  });
 }
 
 async function runCases(){
@@ -231,26 +256,10 @@ async function runCases(){
   w.id = "endWrap";
 }
 
-function runCase(c){
-  return new Promise(async resolve=>{
-    await wait(350);
-    add("bot q", "**" + c.id + ": " + c.title + "**\n\n" + c.text + "\n\n**" + c.q + "**");
-    const wrap=document.createElement("div"); wrap.className="opts";
-    c.opts.forEach((o,idx)=>{
-      const b=document.createElement("button"); b.textContent=LETTERS[idx]+") "+o;
-      b.onclick=async ()=>{
-        wrap.remove(); S.msgs++;
-        add("me", LETTERS[idx]+") "+o);
-        const right = idx===c.ans; if(right) S.score++;
-        S.answers.push(c.id+":"+LETTERS[idx]+(right?"✓":"✗"));
-        await wait(300);
-        add("bot "+(right?"ok":"bad"), (right?"**إجابة صحيحة.** ":"**الإجابة الأنسب هي "+LETTERS[c.ans]+".** ")+c.exp);
-        resolve();
-      };
-      wrap.appendChild(b);
-    });
-    chat.appendChild(wrap); scrollDown();
-  });
+async function runCase(c){
+  await wait(350);
+  add("bot q", "**" + c.id + ": " + c.title + "**\n\n" + c.text + "\n\n**" + c.q + "**");
+  await choose(c.opts, c.ans, c.id, c.exp, true);
 }
 
 async function qaAsk(q){
