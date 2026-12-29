@@ -98,9 +98,9 @@ a.primary,button.primary{display:block;text-decoration:none;border-radius:10px;p
     <h2>محتوى تعليمي تفاعلي للتوعية بطب الأسنان الدفاعي والمسؤولية المهنية (نسخة تجريبية)</h2>
     <p>شكراً لاهتمامك بالمشاركة. تتكوّن المشاركة من ثلاث خطوات، وتستغرق نحو 25 دقيقة:</p>
     <ol class="steps-list">
-      <li>الاستبيان الأول (نحو 5 دقائق)</li>
+      <li>الاستبانة الأولى (نحو 5 دقائق)</li>
       <li>الجلسة التعليمية التفاعلية (نحو 15 دقيقة)</li>
-      <li>الاستبيان الثاني (نحو 5 دقائق)</li>
+      <li>الاستبانة الثانية (نحو 5 دقائق)</li>
     </ol>
     <p>سيُنشأ لك رمز مشارك خاص يربط إجاباتك في الخطوات الثلاث دون أي معلومات تعرّف بك.</p>
   </section>
@@ -111,12 +111,12 @@ a.primary,button.primary{display:block;text-decoration:none;border-radius:10px;p
       <div class="code" id="code">—</div>
       <div class="row"><button id="copy">نسخ الرمز</button></div>
     </div>
-    <p class="note">يُرجى تصوير الشاشة أو حفظ الرمز، فقد تحتاج إليه لاحقاً. سيُعبَّأ الرمز تلقائياً في الاستبيانين والجلسة.</p>
+    <p class="note">يُرجى تصوير الشاشة أو حفظ الرمز، فقد تحتاج إليه لاحقاً. سيُعبَّأ الرمز تلقائياً في الاستبانتين والجلسة.</p>
   </section>
 
   <div class="btns">
     <button class="primary" id="gen">إنشاء رمز المشارك</button>
-    <a class="primary hidden" id="go" href="#">ابدأ الاستبيان الأول</a>
+    <a class="primary hidden" id="go" href="#">ابدأ الاستبانة الأولى</a>
     <p class="note warn hidden" id="err"></p>
   </div>
 </div>
@@ -126,7 +126,7 @@ a.primary,button.primary{display:block;text-decoration:none;border-radius:10px;p
 const CONFIG = {
   PHASE: "pilot",
   PREFIX: "P",
-  // رابط الاستبيان الأول المعبأ مسبقاً، وفيه {code} مكان رمز المشارك
+  // رابط الاستبانة الأولى المعبأ مسبقاً، وفيه {code} مكان رمز المشارك
   PRE_SURVEY_URL: "https://docs.google.com/forms/d/e/1FAIpQLSf3dXgSxYNUdIIf7hcJatFq_eq9b6RjhFQakjA_-IjOHikuAg/viewform?usp=pp_url&entry.877465690={code}"
 };
 /* ============================================ */
@@ -148,7 +148,7 @@ genBtn.onclick = () => {
     go.href = CONFIG.PRE_SURVEY_URL.split("{code}").join(encodeURIComponent(code));
     go.classList.remove("hidden");
   } else {
-    err.textContent = "رابط الاستبيان الأول غير مضاف بعد."; err.classList.remove("hidden");
+    err.textContent = "رابط الاستبانة الأولى غير مضاف بعد."; err.classList.remove("hidden");
   }
 };
 document.getElementById("copy").onclick = async (e) => {

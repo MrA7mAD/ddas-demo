@@ -94,7 +94,7 @@ a.primary{display:block;text-decoration:none;border-radius:10px;padding:10px 14p
     </ol>
     <p>يلي كل وحدة سؤال قصير، ولا توجد إجابات تُحتسب عليك.</p>
     <div id="codeBox">
-      <label for="code">رمز المشارك (الرمز نفسه الذي كتبته في الاستبيان الأول)</label>
+      <label for="code">رمز المشارك (الرمز نفسه الذي كتبته في الاستبانة الأولى)</label>
       <input id="code" autocomplete="off" inputmode="text" maxlength="20">
     </div>
     <p class="err hidden" id="err"></p>
@@ -121,7 +121,7 @@ const CONFIG = {
   SHEET_URL: "https://script.google.com/macros/s/AKfycbwQsOUgrVP5_2YSp8q4i8gFjEbfkoe8nY18zQ73I72rhd2YJR-TSIhk1s_lvGi84rM/exec",
   // رابط Cloudflare Worker للذكاء الاصطناعي. اتركه فاضي = تظهر الإجابات النموذجية بدل تعليق الذكاء الاصطناعي
   AI_URL: "",
-  // رابط الاستبيان البعدي. {code} يُستبدل برمز المشارك (رابط Google Form مع prefill)
+  // رابط الاستبانة البعدية. {code} يُستبدل برمز المشارك (رابط Google Form مع prefill)
   POST_SURVEY_URL: "https://docs.google.com/forms/d/e/1FAIpQLSecr9fnvttE8zVlQsznMAkJmcKdhHMCu8kSvGCoSi54bf2X7g/viewform?usp=pp_url&entry.1503906739={code}",
   // عدد السيناريوهات: 3 أو 6
   CASES_N: 3,
@@ -278,12 +278,12 @@ function endSession(){
   S.ended = true; mode="idle"; hideInput(); clearInterval(timerId); setSteps(7);
   log("completed");
   add("unit", "انتهت الجلسة");
-  let html = "<b>شكراً لك، انتهت الجلسة.</b><br>الخطوة الأخيرة: تعبئة الاستبيان الثاني. رمزك هو <b dir='ltr'>" + esc(S.code) + "</b>.";
+  let html = "<b>شكراً لك، انتهت الجلسة.</b><br>الخطوة الأخيرة: تعبئة الاستبانة الثانية. رمزك هو <b dir='ltr'>" + esc(S.code) + "</b>.";
   add("bot", "", html);
   if(CONFIG.POST_SURVEY_URL){
     const url = CONFIG.POST_SURVEY_URL.replace("{code}", encodeURIComponent(S.code));
     const wrap=document.createElement("div"); wrap.className="opts";
-    const a=document.createElement("a"); a.className="primary"; a.href=url; a.textContent="الانتقال إلى الاستبيان الثاني"; a.rel="noopener";
+    const a=document.createElement("a"); a.className="primary"; a.href=url; a.textContent="الانتقال إلى الاستبانة الثانية"; a.rel="noopener";
     wrap.appendChild(a); chat.appendChild(wrap); scrollDown();
   }
 }
